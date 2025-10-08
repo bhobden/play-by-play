@@ -1,0 +1,29 @@
+{
+  "name": "play-by-play",
+  "version": "1.0.0",
+  "description": "JSON api to Commentary LLM POC",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhobden/play-by-play.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/bhobden/play-by-play/issues"
+  },
+  "homepage": "https://github.com/bhobden/play-by-play#readme",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "node-fetch": "^3.3.2",
+    "ollama": "^0.6.0",
+    "openai": "^6.2.0"
+  }
+}
