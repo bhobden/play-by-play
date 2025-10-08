@@ -1,63 +1,52 @@
-# Play-by-Play Commentary System
+# NFL Play-by-Play Commentary System
 
-This project generates NFL play-by-play commentary using local or cloud LLMs (OpenAI or Ollama) and can optionally generate audio commentary.
+This project fetches NFL play data, generates engaging broadcast-style commentary using a local or cloud LLM (OpenAI or Ollama), and serves the latest commentary via an API. It uses an in-memory cache for fast access and avoids duplicate processing.
 
 ## Features
-- Fetches latest NFL play data
-- Generates broadcast-style commentary using OpenAI or Ollama
-- Text-to-speech (TTS) support
+- Fetches all play-by-play data for a given NFL game
+- Generates concise, emotional commentary for each play using an LLM
+- Stores commentary in memory and on disk, avoiding duplicates
+- Serves the latest 100 commentaries via a simple API
+- Supports both OpenAI and local Ollama models
+- Optionally supports text-to-speech (TTS) for audio commentary
 
-## Setup
+## How It Works
+1. On startup, loads existing play memory from disk into a sorted in-memory cache.
+2. In the background, fetches all play data for the configured game, generates commentary for each play (skipping those already in memory), and updates the cache and disk.
+3. The `/latest` API endpoint returns the latest 100 broadcast-style commentaries, each prefixed with the play's period and clock.
 
-### 1. Clone the repository
+## Setup & Usage
+
+### 1. Clone and Install
 ```bash
 git clone <your-repo-url>
 cd play-by-play
-```
-
-### 2. Install dependencies
-```bash
 npm install
 ```
 
-### 3. Configure environment variables
-Create a `.env` file or edit `config.js` with your API keys and settings:
-- `openaiKey` (if using OpenAI)
-- `feedUrl` (NFL data feed)
-- `ttsProvider` ("openai" or "voicerss")
-- `llmProvider` ("ollama" or "openai")
-- `memorySize` (context window size)
+### 2. Configure
+- Edit `config.js` or set environment variables for your OpenAI key, model, TTS provider, and feed URL.
+- Choose your LLM provider: OpenAI or Ollama (local).
 
-### 4. Run the app
+### 3. Run the App
 ```bash
 node app.js
 ```
-Visit [http://localhost:3000/latest](http://localhost:3000/latest) to get the latest commentary.
+- The server will be available at [http://localhost:3000/latest](http://localhost:3000/latest)
+- The first run may take a while as it generates commentary for all plays.
 
-## Using Ollama Locally
-Ollama lets you run open-source LLMs on your own machine.
-
-### Install Ollama
+### 4. Using Ollama Locally
 - [Ollama Download & Install Guide](https://ollama.com/download)
+- Start Ollama: `ollama serve`
+- Pull a model: `ollama pull llama3` (or your preferred model)
 
-### Start Ollama
-```bash
-ollama serve
-```
-
-### Add a Model
-You can pull a model (e.g., Llama 3):
-```bash
-ollama pull llama3
-```
-Or use another model as configured in `commentary/ollama.js`.
-
-### API Reference
-- [Ollama API Docs](https://github.com/ollama/ollama/blob/main/docs/api.md)
+## API
+- `GET /latest` — Returns an array of the latest 100 broadcast-style commentaries, each prefixed with period and clock.
 
 ## Notes
-- If using Ollama with authentication, set your API key and update the code to send the `Authorization` header.
-- Make sure the model name in `commentary/ollama.js` matches a model you have pulled locally.
+- Commentary is generated in the background and cached for fast API responses.
+- The system avoids duplicate processing using an in-memory Set.
+- TTS is optional and can be enabled in config.
 
 ## License
 MIT

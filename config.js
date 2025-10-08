@@ -1,10 +1,16 @@
 import dotenv from "dotenv";
 dotenv.config();
 
+const FEED_URL_TEMPLATE = "https://sports.core.api.espnqa.com/v3/sports/football/nfl/events/401671492/competitions/401671492/plays/?enable=participants(playstatistics),teamparticipants(playstatistics)&statistic.splits=0,1&limit={limit}&page={page}";
+
+function getFeedUrl(limit = 3, page = 1) {
+  return FEED_URL_TEMPLATE.replace("{limit}", limit).replace("{page}", page);
+}
+
 export default {
-  feedUrl: process.env.FEED_URL,
+  getFeedUrl,
   openaiKey: process.env.OPENAI_API_KEY,
   model: process.env.OPENAI_MODEL || "gpt-4o-mini",
   ttsProvider: process.env.TTS_PROVIDER || "openai", // 'openai' or 'voicerss'
-  memorySize: 10,
+  speak: false, // Set to true to enable audio output
 };

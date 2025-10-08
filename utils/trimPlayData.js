@@ -3,6 +3,7 @@ export function trimPlayData(rawPlay) {
 
   return {
     id: rawPlay.id,
+    sequenceNumber: rawPlay.sequenceNumber,
     text: rawPlay.text,
     shortText: rawPlay.shortText,
     team: rawPlay.team?.displayName,
@@ -11,10 +12,6 @@ export function trimPlayData(rawPlay) {
     down: rawPlay.start?.down,
     distance: rawPlay.start?.distance,
     yardsToEndzone: rawPlay.end?.yardsToEndzone,
-    scoringPlay: rawPlay.scoringPlay,
-    participants: (rawPlay.participants || []).map(p => ({
-      name: p.athlete?.displayName,
-      role: p.type
-    }))
+    scoringPlay: rawPlay.scoringPlay
   };
 }

@@ -7,6 +7,9 @@ export async function generateCommentary(latest, context) {
 You are an NFL commentator. 
 Generate concise, engaging play-by-play text in one level of detail:
 - broadcastStyle (≤40 words, with emotion)
+- mickeyMouse (≤20 words, in the style of mickey mouse)
+- analysis (≤30 words, insightful)
+- funFact (≤30 words, interesting)
 Output valid JSON only.
 `;
 
