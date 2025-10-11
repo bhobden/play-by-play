@@ -40,6 +40,23 @@ node app.js
 - Start Ollama: `ollama serve`
 - Pull a model: `ollama pull llama3` (or your preferred model)
 
+## Docker Usage
+
+You can run this app in a Docker container:
+
+### 1. Build the Docker image
+```bash
+docker build -t play-by-play .
+```
+
+### 2. Run the container
+```bash
+docker run -p 3000:3000 play-by-play
+```
+
+- The app will be available at [http://localhost:3000/latest](http://localhost:3000/latest)
+- Make sure to configure your environment variables (see config.js or .env) as needed. You can use `-e` flags or a custom .env file with Docker if required.
+
 ## API
 - `GET /latest` — Returns an array of the latest 100 broadcast-style commentaries, each prefixed with period and clock.
 

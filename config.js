@@ -9,6 +9,8 @@ function getFeedUrl(limit = 3, page = 1) {
 
 export default {
   getFeedUrl,
+  ollamaApiKey: process.env.OLLAMA_API_KEY,
+  ollamaModel: process.env.OLLAMA_MODEL || "gpt-oss:120b-cloud",
   openaiKey: process.env.OPENAI_API_KEY,
   model: process.env.OPENAI_MODEL || "gpt-4o-mini",
   ttsProvider: process.env.TTS_PROVIDER || "openai", // 'openai' or 'voicerss'
